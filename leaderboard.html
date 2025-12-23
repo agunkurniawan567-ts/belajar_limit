@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papan Peringkat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <h2>🏆 Papan Peringkat</h2>
+
+  <table>
+    <thead>
+      <tr><th>Nama</th><th>Skor</th></tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <br>
+  <button onclick="location.href='index.html'">⬅ Kembali</button>
+
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("peringkat")) || [];
+data.sort((a,b) => b.skor - a.skor);
+
+const list = document.getElementById("list");
+data.forEach(p => {
+  list.innerHTML += `<tr><td>${p.nama}</td><td>${p.skor}</td></tr>`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Limit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <h2 id="namaPemain"></h2>
+  <h3>Skor: <span id="skor">0</span></h3>
+  <h4>Soal <span id="nomor">1</span> / 10</h4>
+
+  <div class="card">
+    <p id="pertanyaan"></p>
+
+    <button onclick="jawab('A')" id="A"></button>
+    <button onclick="jawab('B')" id="B"></button>
+    <button onclick="jawab('C')" id="C"></button>
+    <button onclick="jawab('D')" id="D"></button>
+    <button onclick="jawab('E')" id="E"></button>
+  </div>
+
+</div>
+
+<script>
+const nama = localStorage.getItem("pemain");
+document.getElementById("namaPemain").innerText = "Pemain: " + nama;
+
+let skor = 0;
+let index = 0;
+
+const soal = [
+  { tanya:"lim (x → 0) sin x / x = ?", opsi:{A:"0",B:"1",C:"∞",D:"-1",E:"Tidak ada"}, jawaban:"B"},
+  { tanya:"lim (x → 2) (x² − 4)/(x − 2) = ?", opsi:{A:"0",B:"2",C:"4",D:"6",E:"Tidak ada"}, jawaban:"D"},
+  { tanya:"lim (x → 1) (3x + 2) = ?", opsi:{A:"3",B:"4",C:"5",D:"6",E:"1"}, jawaban:"C"},
+  { tanya:"Jika limit kiri ≠ limit kanan maka limit?", opsi:{A:"0",B:"Ada",C:"∞",D:"Tidak ada",E:"Negatif"}, jawaban:"D"},
+  { tanya:"lim (x → ∞) 1/x = ?", opsi:{A:"1",B:"∞",C:"0",D:"-1",E:"Tidak ada"}, jawaban:"C"},
+  { tanya:"lim (x → 0) x² = ?", opsi:{A:"0",B:"1",C:"2",D:"∞",E:"Tidak ada"}, jawaban:"A"},
+  { tanya:"lim (x → 3) (x + 1) = ?", opsi:{A:"3",B:"4",C:"5",D:"6",E:"7"}, jawaban:"B"},
+  { tanya:"lim (x → 0) cos x = ?", opsi:{A:"0",B:"1",C:"-1",D:"∞",E:"Tidak ada"}, jawaban:"B"},
+  { tanya:"lim (x → ∞) x = ?", opsi:{A:"0",B:"1",C:"-∞",D:"∞",E:"Tidak ada"}, jawaban:"D"},
+  { tanya:"lim (x → 1) (x² + x) = ?", opsi:{A:"1",B:"2",C:"3",D:"4",E:"5"}, jawaban:"C"}
+];
+
+function tampilSoal() {
+  document.getElementById("pertanyaan").innerText = soal[index].tanya;
+  document.getElementById("nomor").innerText = index + 1;
+  for (let k in soal[index].opsi) {
+    document.getElementById(k).innerText = k + ". " + soal[index].opsi[k];
+  }
+}
+
+function jawab(pilihan) {
+  if (pilihan === soal[index].jawaban) skor += 10;
+  document.getElementById("skor").innerText = skor;
+  index++;
+
+  if (index < soal.length) {
+    tampilSoal();
+  } else {
+    simpanSkor();
+    alert("Game selesai! Skor kamu: " + skor);
+    location.href = "leaderboard.html";
+  }
+}
+
+function simpanSkor() {
+  let data = JSON.parse(localStorage.getItem("peringkat")) || [];
+  data.push({ nama: nama, skor: skor });
+  localStorage.setItem("peringkat", JSON.stringify(data));
+}
+
+tampilSoal();
+</script>
+</body>
+</html>

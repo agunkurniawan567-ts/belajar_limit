@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mulai Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <h2>Masukkan Nama Pemain</h2>
+
+  <input type="text" id="nama" placeholder="Nama kamu">
+  <br><br>
+  <button onclick="mulai()">Mulai</button>
+
+</div>
+
+<script>
+function mulai() {
+  const nama = document.getElementById("nama").value.trim();
+  if (nama === "") {
+    alert("Nama tidak boleh kosong!");
+    return;
+  }
+  localStorage.setItem("pemain", nama);
+  location.href = "game.html";
+}
+</script>
+</body>
+</html>
